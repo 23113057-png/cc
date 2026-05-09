@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CGPA Calculator</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student CGPA Calculator</h1>
+
+        <input type="number" id="s1" placeholder="Subject 1 GPA" min="0" max="10" step="0.01">
+
+        <input type="number" id="s2" placeholder="Subject 2 GPA" min="0" max="10" step="0.01">
+
+        <input type="number" id="s3" placeholder="Subject 3 GPA" min="0" max="10" step="0.01">
+
+        <input type="number" id="s4" placeholder="Subject 4 GPA" min="0" max="10" step="0.01">
+
+        <input type="number" id="s5" placeholder="Subject 5 GPA" min="0" max="10" step="0.01">
+
+        <button onclick="calculateCGPA()">
+            Calculate CGPA
+        </button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+    <script>
+
+        function calculateCGPA(){
+
+            let s1 = parseFloat(document.getElementById("s1").value) || 0;
+            let s2 = parseFloat(document.getElementById("s2").value) || 0;
+            let s3 = parseFloat(document.getElementById("s3").value) || 0;
+            let s4 = parseFloat(document.getElementById("s4").value) || 0;
+            let s5 = parseFloat(document.getElementById("s5").value) || 0;
+
+            // Validation
+            if(s1 > 10 || s2 > 10 || s3 > 10 || s4 > 10 || s5 > 10){
+
+                document.getElementById("result").innerHTML =
+                "GPA cannot be greater than 10";
+
+                return;
+            }
+
+            let cgpa = (s1 + s2 + s3 + s4 + s5) / 5;
+
+            document.getElementById("result").innerHTML =
+            "CGPA : " + cgpa.toFixed(2);
+        }
+
+    </script>
+
+</body>
+</html>
